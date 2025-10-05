@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Finance Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7fafc;
+      margin: 0;
+      padding: 30px;
+    }
+
+    h2, h3 { color: #34568b; }
+
+    form {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px #aaa2;
+    }
+
+    input, select, button {
+      margin: 6px 3px;
+      padding: 7px;
+      border-radius: 4px;
+      border: 1px solid #888;
+    }
+
+    button {
+      background: #34568b;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e3456;
+    }
+
+    #summary-section {
+      background: #e6ecfa;
+      border-radius: 7px;
+      padding: 10px 15px;
+      margin-top: 10px;
+    }
+
+    #transactions-table {
+      width: 100%;
+      text-align: center;
+    }
+
+    #transactions-table th {
+      background: #34568b;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Signin/Signup Section -->
+  <div id="auth-section">
+    <h2>Sign In</h2>
+    <form id="login-form" onsubmit="event.preventDefault(); showDashboard();">
+      <input type="text" placeholder="Username" required>
+      <input type="password" placeholder="Password" required>
+      <button type="submit">Sign In</button>
+    </form>
+  </div>
+
+  <!-- Main Dashboard Section -->
+  <div id="dashboard-section" style="display:none;">
+    <h2>Finance Tracker Dashboard</h2>
+
+    <!-- Transaction Logging -->
+    <form id="transaction-form" onsubmit="event.preventDefault(); addTransaction();">
+      <h3>Add Transaction</h3>
+      <input type="number" id="amount" placeholder="Amount" required>
+      <input type="date" id="date" required>
+      <input type="text" id="desc" placeholder="Description" required>
+      <select id="cat">
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Shopping">Shopping</option>
+      </select>
+      <select id="type">
+        <option value="Income">Income</option>
+        <option value="Expense">Expense</option>
+      </select>
+      <button type="submit">Add</button>
+    </form>
+    
+    <!-- Category Management -->
+    <form id="category-form" onsubmit="event.preventDefault(); addCategory();">
+      <h3>Add Category</h3>
+      <input type="text" id="newcat" placeholder="Category Name" required>
+      <button type="submit">Add Category</button>
+    </form>
+    <div id="categories-list"></div>
+
+    <!-- Advanced Filtering -->
+    <div id="filter-section">
+      <h3>Filter Transactions</h3>
+      <input type="date" id="filter-date">
+      <select id="filter-cat">
+        <option value="">All Categories</option>
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Shopping">Shopping</option>
+      </select>
+      <select id="filter-type">
+        <option value="">All</option>
+        <option value="Income">Income</option>
+        <option value="Expense">Expense</option>
+      </select>
+      <button onclick="filterTransactions()">Filter</button>
+    </div>
+
+    <!-- Summary Dashboard -->
+    <div id="summary-section">
+      <h3>Summary Dashboard</h3>
+      <p id="total-income">Total Income: ₹0</p>
+      <p id="total-expense">Total Expense: ₹0</p>
+      <p id="balance">Balance: ₹0</p>
+    </div>
+
+    <!-- Transactions Table -->
+    <h3>Transactions</h3>
+    <table id="transactions-table" border="1">
+      <thead>
+        <tr>
+          <th>Amount</th>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Category</th>
+          <th>Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Transactions will appear here -->
+      </tbody>
+    </table>
+  </div>
+  <script>
+    let transactions = [];
+    let categories = ['Food', 'Transport', 'Shopping'];
+
+    function showDashboard() {
+      document.getElementById('auth-section').style.display = 'none';
+      document.getElementById('dashboard-section').style.display = 'block';
+      updateCategories();
+      updateTransactionsTable();
+      updateSummary();
+    }
+
+    function addTransaction() {
+      let amount = parseFloat(document.getElementById('amount').value);
+      let date = document.getElementById('date').value;
+      let desc = document.getElementById('desc').value;
+      let cat = document.getElementById('cat').value;
+      let type = document.getElementById('type').value;
+
+      transactions.push({amount, date, desc, cat, type});
+      updateTransactionsTable();
+      updateSummary();
+      document.getElementById('transaction-form').reset();
+    }
+
+    function updateTransactionsTable(filtered = null) {
+      let tData = filtered || transactions;
+      let tbody = document.querySelector('#transactions-table tbody');
+      tbody.innerHTML = '';
+      tData.forEach(row => {
+        let tr = document.createElement('tr');
+        tr.innerHTML = <td>${row.amount}</td><td>${row.date}</td><td>${row.desc}</td><td>${row.cat}</td><td>${row.type}</td>;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateSummary() {
+      let income = 0, expense = 0;
+      transactions.forEach(t => {
+        if(t.type === 'Income') income += t.amount;
+        else expense += t.amount;
+      });
+      document.getElementById('total-income').textContent = 'Total Income: ₹' + income;
+      document.getElementById('total-expense').textContent = 'Total Expense: ₹' + expense;
+      document.getElementById('balance').textContent = 'Balance: ₹' + (income - expense);
+    }
+
+    function addCategory() {
+      let newCat = document.getElementById('newcat').value.trim();
+      if(newCat && !categories.includes(newCat)) {
+        categories.push(newCat);
+        updateCategories();
+      }
+      document.getElementById('category-form').reset();
+    }
+
+    function updateCategories() {
+      // Update categories in form dropdowns
+      let catSelects = [document.getElementById('cat'), document.getElementById('filter-cat')];
+      catSelects.forEach(sel => {
+        sel.innerHTML = '';
+        if(sel.id === 'filter-cat') {
+          sel.appendChild(new Option('All Categories', ''));
+        }
+        categories.forEach(cat => {
+          sel.appendChild(new Option(cat, cat));
+        });
+      });
+      // Category list
+      document.getElementById('categories-list').innerHTML = 'Categories: ' + categories.join(', ');
+    }
+
+    function filterTransactions() {
+      let fDate = document.getElementById('filter-date').value;
+      let fCat = document.getElementById('filter-cat').value;
+      let fType = document.getElementById('filter-type').value;
+
+      let filtered = transactions.filter(t => {
+        let cond = true;
+        if(fDate) cond = cond && t.date === fDate;
+        if(fCat) cond = cond && t.cat === fCat;
+        if(fType) cond = cond && t.type === fType;
+        return cond;
+      });
+      updateTransactionsTable(filtered);
+    }
+  </script>
+</body>
+</html>

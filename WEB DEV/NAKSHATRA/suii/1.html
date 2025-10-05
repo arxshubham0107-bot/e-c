@@ -1,0 +1,229 @@
+Skip to content
+Navigation Menu
+imshubham2457-star
+NAKSHATRA-WEBSITE
+
+Type / to search
+Code
+Issues
+Pull requests
+Actions
+Projects
+Wiki
+Security
+Insights
+Settings
+Files
+Go to file
+t
+NAKSHATRA
+WEBSITE.HTML
+NAKSHATRA-WEBSITE/NAKSHATRA
+/WEBSITE.HTML
+imshubham2457-star
+imshubham2457-star
+Add files via upload
+a4f787d
+ · 
+10 minutes ago
+
+Code
+
+Blame
+196 lines (188 loc) · 6.22 KB
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nakshatra | Astronomy Society</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Animate.css for smooth entry effects -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #0a0d1b 0%, #240052 100%);
+      color: #eaeaea;
+      min-height: 100vh;
+    }
+    nav {
+      background: rgba(10,13,27,0.7);
+      padding: 1rem 2rem;
+      display: flex;
+      gap: 2em;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+    nav a {
+      color: #98ffff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color .2s;
+    }
+    nav a:hover {
+      color: #fff564;
+    }
+    section {
+      margin: 3rem auto;
+      max-width: 900px;
+      padding: 2rem 1rem;
+      background: rgba(36,0,82,0.6);
+      border-radius: 16px;
+      box-shadow: 0 8px 40px #12192c55;
+    }
+    h1, h2 {
+      font-family: 'Orbitron', Arial, sans-serif;
+      margin-bottom: 0.7em;
+      letter-spacing: 0.06em;
+    }
+    .events-list, .contact-list {
+      list-style-type: none;
+      padding: 0;
+    }
+    .events-list li::before {
+      content: "★ ";
+      color: #eaeaea;
+      font-size: 1.1em;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2em;
+      margin-top: 1em;
+    }
+    .gallery-grid img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #222;
+      transition: transform 0.3s;
+    }
+    .gallery-grid img:hover {
+      transform: scale(1.07);
+    }
+    .contact-list li {
+      margin-bottom: 1em;
+      font-size: 1.1em;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 0 1rem 0;
+      background: transparent;
+      letter-spacing: 0.08em;
+      font-size: 1em;
+    }
+    /* Cosmic particles background (minimal) */
+    #particles-bg {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+    section, nav, footer { position: relative; z-index: 1; }
+    @media (max-width: 600px) {
+      section { padding: 1rem 0.3rem; }
+      nav { font-size: 0.92em; padding: 0.6em 0.5em; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles-bg"></canvas>
+  <nav>
+    <a href="#about">About Us</a>
+    <a href="#events">Events</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about" class="animate_animated animate_fadeInDown">
+    <h1>Nakshatra</h1>
+    <h2>Our Astronomy & Space Society</h2>
+    <p>
+      Welcome to Nakshatra, the cosmic corner of our college! 🚀 <br>
+      We're a bunch of stargazers, space geeks, and science enthusiasts who believe the sky is not the limit—it's the invitation.<br>
+      From chasing meteor showers to decoding mysteries of the universe, Nakshatra is the heartbeat of campus astronomy.
+    </p>
+  </section>
+
+  <section id="events" class="animate_animated animate_fadeInLeft">
+    <h2>What We Do</h2>
+    <ul class="events-list">
+      <li>Star-Gazing Nights on rooftops and fields</li>
+      <li>Space Quizzes and Inter-college Challenges</li>
+      <li>Invited Talks by Astronomers & Scientists</li>
+      <li>Rocket-Building & Model-Satellite Workshops</li>
+      <li>Astro-photography Contests</li>
+      <li>Meteor Shower Watch Parties</li>
+      <li>Science Fiction Movie Evenings</li>
+      <li>Collaborative Research Projects</li>
+    </ul>
+    <p style="margin-top:1em; font-style:italic;">Every event is open for curious minds—Come join, and reach for the stars!</p>
+  </section>
+
+  <section id="gallery" class="animate_animated animate_fadeInUp">
+    <h2>Gallery</h2>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Space1">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.XfOesAUraq9rWTRSPTxKBAHaE4?r=0&cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Space2">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.HKg7dRP7sL6pHljCYVF7ygAAAA?r=0&cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Space3">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.om0ZeGNrHBx_zKFr-bPkIQHaEK?r=0&cb=thfc1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Space4">
+    </div>
+    <p style="margin-top:1em; font-size:1em;">
+      <em>Real stargazing photos coming soon!</em>
+    </p>
+  </section>
+
+  <section id="contact" class="animate_animated animate_fadeInRight">
+    <h2>Contact / Join Us</h2>
+    <ul class="contact-list">
+      <li>Email: <strong>nakshatra.society@college.edu</strong> (fictional)</li>
+      <li>Instagram: <em>@nakshatra_nsut</em> <a href="https://www.instagram.com/nakshatra_nsut?igsh=YWY3d2dlbDlxb2Iz"></a></li>
+      <li>WhatsApp Group: <em>Link opens after registration event</em></li>
+      <li>
+       
+      </li>
+    </ul>
+    
+  </section>
+
+  <footer>
+    &copy; 2025 Nakshatra Astronomy Society | Made with 🌌 Shubham 2025UIC3565
+  </footer>
+
+  <!-- Minimal stars/particles effect -->
+  <script>
+    const canvas = document.getElementById('particles-bg');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({length: 80}, () => ({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*2+0.3,
+        o: Math.random()*0.6+0.4
+      }));
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    function draw() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      stars.forEach(star => {
+        ctx.globalAlpha = star.o;
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.r, 0, Math.PI*2);
+        ctx.fillStyle = '#98ffff';
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1.0;
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> media query</title>
+</head>
+<style>
+    body{
+        background-color: yellowgreen;
+    }
+ @media only screen and (max-width: 455px) {
+    body{
+        background-color: rgb(33, 46, 161);
+    }
+  }
+  @media screen  and (orientation:portrait) {
+    body{
+        border: 2px solid pink;
+    }
+  }
+    
+    .box{ border: 2px solid blueviolet;
+        height: 200px;
+        width: 100px;
+padding: 50px;
+margin: 20px;
+ .boxes{
+                flex-direction: column;
+
+
+    }
+    .boxes{
+        display: flex;
+    }
+</style>
+<body>
+    <div>
+
+        this is css media query
+    </div>
+    <div class="boxes">
+<div class="box"></div>
+<div class="box"></div>
+<div class="box"></div>
+
+    </div>
+    
+</body>
+</html>

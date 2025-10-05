@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> css variable</title>
+    <style>
+        
+        :root{
+           --color: rgb(219, 146, 37);
+           --seccolor: aquamarine;
+
+            margin: 1px;
+            padding-left: 5px;
+     
+        }
+        ul li{
+            color: var(--color);
+            background-color: var(--seccolor);
+        }
+        li{
+            list-style-type: none;
+          padding: 4px;
+          margin: 5px;
+        }
+        ul{
+            display: flex;
+        }
+.container{ color: rgb(105, 35, 235);
+    background-color: var(--seccolor, blue);
+    padding: var(--defop)
+}
+    </style>
+</head>
+
+<body>
+    <div>
+        <ul>
+            <li>hello world</li>
+            <li>hello sir</li>
+            <li>hello mam</li>
+            <li>ki haal hain ladle</li>
+        </ul>
+    </div>
+    <div class="container">
+        hello this is world of html css and java script and i just wnat to know how to prepare for entrance exam abd want to know that how to top in exam ye sab karke nahi milega kuch  bhi kitna bhi akr le jya hoga jeevan ein you dont knoww
+    </div>
+    
+</body>
+</html>
